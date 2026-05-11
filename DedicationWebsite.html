@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Blessing ⚡😏 (Endless Edition)</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Playfair+Display:wght@700&display=swap');
+
+    body { 
+        margin:0; 
+        font-family:'Poppins',sans-serif; 
+        background:linear-gradient(135deg,#ffecd2,#fcb69f); 
+        overflow:hidden; 
+        animation: gradientShift 15s ease infinite;
+    }
+    @keyframes gradientShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    .center { display:flex; justify-content:center; align-items:center; height:100vh; }
+    .card { 
+        background: rgba(255,255,255,0.96); 
+        padding:40px 35px; 
+        border-radius:35px; 
+        text-align:center; 
+        width:460px; 
+        box-shadow:0 25px 60px rgba(255,126,95,0.35); 
+        position:relative; 
+        border:4px solid #ff7e5f; 
+        backdrop-filter: blur(12px);
+        transition: transform 0.4s, box-shadow 0.4s;
+    }
+    .card:hover { transform: scale(1.03); box-shadow:0 30px 70px rgba(255,126,95,0.45); }
+    button { 
+        margin:10px 6px; 
+        padding:13px 26px; 
+        border:none; 
+        border-radius:18px; 
+        background:#ff7e5f; 
+        color:white; 
+        cursor:pointer; 
+        font-weight:700; 
+        transition:all 0.3s; 
+        box-shadow:0 5px 18px rgba(255,126,95,0.45);
+    }
+    button:hover { transform:scale(1.1); box-shadow:0 10px 30px rgba(255,126,95,0.6); }
+    .typing { min-height:80px; font-size:1.15rem; color:#222; line-height:1.4; }
+    .hidden { display:none; }
+    .progress { height:12px; background:#eee; border-radius:12px; margin:18px 0; overflow:hidden; position:relative; }
+    .progress-bar { 
+        height:100%; width:0%; 
+        background:linear-gradient(90deg,#ff7e5f,#ff2e63,#9b59b6); 
+        border-radius:12px; 
+        transition:width 0.6s cubic-bezier(0.68,-0.55,0.27,1.55); 
+    }
+    .floating-heart, .floating-kiss, .floating-zap { 
+        position:absolute; 
+        font-size:30px; 
+        animation:floatUp 4.5s linear forwards; 
+        z-index:999; 
+        pointer-events:none;
+        text-shadow:0 0 10px rgba(255,255,255,0.8);
+    }
+    @keyframes floatUp { 
+        0%{transform:translateY(0) rotate(0deg) scale(1);} 
+        100%{transform:translateY(-130vh) rotate(25deg) scale(0.6);} 
+    }
+    #pikachu { 
+        position:absolute; 
+        width:92px; 
+        cursor:pointer; 
+        transition:all 0.25s; 
+        filter:drop-shadow(0 12px 20px rgba(255,200,0,0.7));
+        animation:wiggle 0.7s infinite alternate;
+    }
+    @keyframes wiggle {
+        from { transform:rotate(-12deg) scale(1); }
+        to { transform:rotate(12deg) scale(1.08); }
+    }
+    .choice-box { margin-top:22px; }
+    .choice-box button { background:#1a1a1a; }
+    .counter { 
+        position:absolute; top:20px; left:20px; 
+        font-size:14px; color:#555; font-weight:700; 
+        background:rgba(255,255,255,0.85); padding:6px 14px; border-radius:30px;
+        transition:all 0.3s;
+    }
+    #seduceBtn {
+        position:absolute; top:20px; right:20px;
+        background:#ff0000; color:white; 
+        font-weight:800; padding:11px 26px; 
+        border-radius:50px; border:none; 
+        cursor:pointer; font-size:1.15rem;
+        box-shadow:0 8px 25px rgba(255,0,0,0.6);
+        transition:all 0.3s;
+    }
+    #seduceBtn:hover {
+        transform:scale(1.2) rotate(8deg);
+        box-shadow:0 15px 40px rgba(255,0,0,0.8);
+    }
+    #seduceBtn::after {
+        content: attr(data-tooltip);
+        position:absolute; top:115%; left:50%;
+        transform:translateX(-50%) translateY(15px);
+        background:rgba(0,0,0,0.9);
+        color:#fff; padding:12px 20px; border-radius:14px;
+        white-space:nowrap; font-size:15px; opacity:0;
+        pointer-events:none; transition:all 0.3s;
+    }
+    #seduceBtn:hover::after { opacity:1; transform:translateX(-50%) translateY(0); }
+    #level { 
+        position:absolute; top:58px; left:20px; 
+        font-size:13px; color:#ff2e63; font-weight:700; 
+        background:rgba(255,255,255,0.7); padding:3px 12px; border-radius:20px;
+    }
+    #result, #memory { animation:popIn 0.7s cubic-bezier(0.68,-0.55,0.27,1.55); }
+    @keyframes popIn { 0%{transform:scale(0.5) rotate(-8deg); opacity:0;} 100%{transform:scale(1) rotate(0); opacity:1;} }
+    #crashOverlay {
+        position:fixed; top:0; left:0; width:100%; height:100%;
+        background:rgba(0,0,0,0.94); color:#ff2e63; 
+        display:none; justify-content:center; align-items:center;
+        z-index:99999; font-size:5rem; font-weight:900;
+        text-shadow:0 0 40px #ff2e63; flex-direction:column;
+    }
+    .secret { color:#ff2e63; font-style:italic; margin-top:12px; font-size:1rem; }
+    canvas#confetti { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:999; }
+</style>
+</head>
+<body>
+
+<!-- Loading -->
+<div id="loading" class="center"><h1 style="font-size:3rem;color:#ff7e5f;text-shadow:0 0 20px #ff7e5f;">Loading endless chaos for Blessing 😏...</h1></div>
+
+<!-- Crash Overlay -->
+<div id="crashOverlay" class="center">
+    💥 SYSTEM CRASH 😭<br>
+    <span style="font-size:1.6rem;margin-top:25px;">you just can't resist me huh?</span>
+</div>
+
+<!-- Confetti Canvas -->
+<canvas id="confetti"></canvas>
+
+<!-- App -->
+<div id="app" class="center hidden">
+    <div class="card" id="mainCard">
+        <div class="counter" id="counter">0 clicks</div>
+        <div id="level">Level 1 Flirt</div>
+        
+        <!-- +18 SEDUCTION BUTTON -->
+        <button id="seduceBtn" data-tooltip="don't click cause its seduction corner">+18</button>
+
+        <h2 id="title" style="font-size:2.2rem;margin:12px 0 18px;color:#222;cursor:pointer;">Hey Blessing ⚡😏</h2>
+        <div class="typing" id="text"></div>
+
+        <button onclick="next()">Next 😏</button>
+        <button onclick="dontClick()">Don’t click this 🚫</button>
+
+        <div class="progress"><div class="progress-bar" id="bar"></div></div>
+
+        <div id="memory" class="hidden">
+            <h3 style="color:#ff2e63;">You unlocked a memory 🧠</h3>
+            <p style="font-size:1.2rem;">"You know I watched it because of you" 😌</p>
+        </div>
+
+        <div id="choice" class="choice-box hidden">
+            <p style="font-weight:700;margin-bottom:12px;">Final question before endless mode 😏</p>
+            <button onclick="choice(1)">I like you 😌</button>
+            <button onclick="choice(2)">You’re annoying 😭</button>
+        </div>
+
+        <div id="result" class="hidden"></div>
+        <div id="secretLine" class="hidden secret">Made at 2am… don’t ask why 😅<br><span style="font-size:0.9rem;">(double-click me for more secrets)</span></div>
+    </div>
+</div>
+
+<!-- Pikachu -->
+<img id="pikachu" class="hidden" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png">
+
+<script>
+// ====================== VARIABLES ======================
+const storyMsgs = [
+    "You made it 😏", "You really like clicking things huh 😭", "I respect the curiosity",
+    "You’re kinda fun to mess with", "Okay… you’re actually special",
+    "Blessing you’re too cute for this 😌", "This is getting dangerous now…",
+    "I’m literally blushing over here ⚡", "You’re my favorite kind of trouble 💕"
+];
+
+const endlessMsgs = [
+    "Blessing… you’re actually dangerous for my heart 😈",
+    "Every click makes me like you more ⚡",
+    "I’m addicted to your attention now 💕",
+    "Keep going… I never want this to end 😏",
+    "You own me completely at this point 🤍",
+    "Ntando is jealous of how much I love your clicks 😭",
+    "You’re the reason my screen is glowing right now",
+    "Leveling up our vibe every single click 🔥",
+    "I’m never letting you leave this page… sorry not sorry",
+    "You just made my whole night better 😌",
+    "Secret: I’ve been waiting for someone like you",
+    "You’re my new favorite notification 💋"
+];
+
+let i = 0;
+let clicks = 0;
+let progress = 0;
+let loveLevel = 1;
+let endlessMode = false;
+let seductionCount = 0;
+let canCatch = false;
+let pikaSpeed = 1;
+
+// DOM
+const textEl = document.getElementById('text');
+const bar = document.getElementById('bar');
+const counterEl = document.getElementById('counter');
+const levelEl = document.getElementById('level');
+const pika = document.getElementById('pikachu');
+const title = document.getElementById('title');
+const mainCard = document.getElementById('mainCard');
+const seduceBtn = document.getElementById('seduceBtn');
+
+// Confetti canvas
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let confettiParticles = [];
+
+// ====================== LOADING ======================
+setTimeout(() => {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('app').classList.remove('hidden');
+    next();
+}, 1600);
+
+// ====================== TYPING ======================
+function type(message) {
+    textEl.innerHTML = '';
+    let j = 0;
+    function t() {
+        if (j < message.length) {
+            textEl.innerHTML += message[j++];
+            setTimeout(t, 32);
+        }
+    }
+    t();
+}
+
+// ====================== MAIN NEXT (ENDLESS) ======================
+function next() {
+    clicks++;
+    counterEl.innerText = clicks + " clicks";
+
+    // Level system
+    if (clicks % 20 === 0) {
+        loveLevel++;
+        levelEl.innerText = `Level ${loveLevel} Flirt 🔥`;
+        launchConfettiBurst(80);
+        type(`LEVEL UP! You’re now Level ${loveLevel} in my heart 💕`);
+    }
+
+    if (!endlessMode && i < storyMsgs.length) {
+        type(storyMsgs[i++]);
+        progress = Math.min(100, progress + 14);
+    } else {
+        endlessMode = true;
+        const randomMsg = endlessMsgs[Math.floor(Math.random() * endlessMsgs.length)];
+        type(randomMsg);
+        progress = (progress + 9) % 101; // never full, keeps pulsing
+    }
+
+    bar.style.width = progress + '%';
+
+    // Milestone easter eggs
+    if (clicks === 25) type("25 clicks… you’re obsessed with me already? 😏");
+    if (clicks === 50) { type("Half a hundred? You’re dangerous Blessing 🔥"); launchConfettiBurst(50); }
+    if (clicks === 69) { type("Nice. 69 clicks 😈 Seduction auto-activated"); seductionMode(true); }
+    if (clicks === 100) { type("100 CLICKS?! You broke my heart meter… in the best way 💥"); launchConfettiBurst(120); }
+    if (clicks > 150 && clicks % 30 === 0) type("You’re never leaving me… right? 😌");
+}
+
+// ====================== CRASH PRANK ======================
+function dontClick() {
+    const crash = document.getElementById('crashOverlay');
+    crash.style.display = 'flex';
+    setTimeout(() => {
+        crash.style.display = 'none';
+        const relax = document.createElement('div');
+        relax.style.cssText = 'position:fixed;top:35vh;left:50%;transform:translateX(-50%);background:rgba(255,126,95,0.95);color:white;padding:22px 40px;border-radius:30px;font-size:2.1rem;box-shadow:0 20px 50px rgba(0,0,0,0.4);z-index:9999;';
+        relax.innerHTML = 'Relax baby 😌 I knew you’d click it';
+        document.body.appendChild(relax);
+        setTimeout(() => relax.remove(), 2300);
+    }, 1550);
+}
+
+// ====================== +18 SEDUCTION ======================
+seduceBtn.addEventListener('click', () => seductionMode(false));
+
+function seductionMode(auto) {
+    seductionCount++;
+    document.body.style.background = 'linear-gradient(135deg, #ff9a9e, #fad0c4, #ff6b9d, #9b59b6)';
+    
+    const msg = auto ? "69 clicks… I couldn’t wait anymore 😈" : "💋 Welcome back to the Seduction Corner… you never learn huh?";
+    type(msg);
+
+    // Kiss + zap storm
+    for (let k = 0; k < 45; k++) {
+        setTimeout(() => {
+            createFloatingEmoji(Math.random() > 0.6 ? '💋' : '⚡', Math.random() > 0.5 ? '#ff2e63' : '#ffd700');
+        }, k * 35);
+    }
+
+    // Screen pulse
+    mainCard.style.transform = 'scale(1.08)';
+    setTimeout(() => mainCard.style.transform = 'scale(1)', 800);
+
+    setTimeout(() => {
+        document.body.style.background = 'linear-gradient(135deg,#ffecd2,#fcb69f)';
+    }, 7500);
+}
+
+// ====================== FLOATING EMOJIS ======================
+function createFloatingEmoji(emoji, color = '') {
+    const el = document.createElement('div');
+    el.className = emoji === '💋' ? 'floating-kiss' : (emoji === '⚡' ? 'floating-zap' : 'floating-heart');
+    el.innerHTML = emoji;
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (26 + Math.random() * 28) + 'px';
+    if (color) el.style.color = color;
+    el.style.animationDuration = (3.8 + Math.random() * 3) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 8000);
+}
+
+function randomFloat() {
+    const chance = Math.random();
+    if (chance < 0.4) createFloatingEmoji('🤍');
+    else if (chance < 0.75) createFloatingEmoji('⚡');
+    else createFloatingEmoji('💕');
+}
+setInterval(randomFloat, 260);
+
+// ====================== PIKACHU (now endless) ======================
+setTimeout(() => {
+    pika.classList.remove('hidden');
+    movePika();
+}, 3200);
+
+function movePika() {
+    const speed = 1200 / pikaSpeed;
+    pika.style.transition = `all ${speed}ms linear`;
+    pika.style.left = (Math.random() * 82 + 8) + 'vw';
+    pika.style.top = (Math.random() * 68 + 15) + 'vh';
+}
+
+pika.addEventListener('mousemove', () => {
+    if (!canCatch) movePika();
+});
+
+pika.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    type("ZAP! Right-click detected… you sneaky Blessing ⚡");
+    movePika();
+    launchConfettiBurst(15);
+});
+
+// Auto catch messages
+setTimeout(() => type("Ntando can you please catch me 😭"), 5800);
+setTimeout(() => {
+    type("Okay I’m exhausted… catch me already 😌");
+    canCatch = true;
+    pika.style.animation = 'none';
+}, 11800);
+
+pika.onclick = () => {
+    if (canCatch) {
+        type("CAUGHT AGAIN! You’re getting too good at this 💕");
+        launchConfettiBurst(70);
+        pikaSpeed = Math.min(4, pikaSpeed + 0.6); // gets faster each catch
+        setTimeout(() => {
+            canCatch = true;
+            movePika();
+        }, 800);
+        
+        // Rare secret
+        if (Math.random() < 0.3) {
+            document.getElementById('secretLine').classList.remove('hidden');
+        }
+    } else {
+        movePika();
+    }
+};
+
+// ====================== EASTER EGGS EVERYWHERE ======================
+
+// 1. Double click title
+title.addEventListener('dblclick', () => {
+    type("DOUBLE CLICK FOUND! You know me too well now 😏");
+    for (let k = 0; k < 35; k++) setTimeout(() => createFloatingEmoji('💕'), k*25);
+});
+
+// 2. Click the counter
+counterEl.addEventListener('click', () => {
+    clicks += 8;
+    counterEl.innerText = clicks + " clicks";
+    type("You clicked MY counter?! Stalker vibes… +8 clicks 😭");
+    launchConfettiBurst(25);
+});
+
+// 3. Click anywhere on progress bar
+document.querySelector('.progress').addEventListener('click', () => {
+    progress = Math.min(100, progress + 22);
+    bar.style.width = progress + '%';
+    type("Cheat code activated… +22 love 💕");
+});
+
+// 4. Double click secret line
+document.getElementById('secretLine').addEventListener('dblclick', () => {
+    type("You really love secrets huh? Here’s one: I made this whole thing just for you at 3:17am 🤍");
+    launchConfettiBurst(40);
+});
+
+// 5. Keyboard easter eggs
+document.addEventListener('keypress', (e) => {
+    const k = e.key.toLowerCase();
+    if (k === 'k') { // Kiss storm
+        type("KISS RAIN ACTIVATED 💋");
+        for (let i = 0; i < 55; i++) setTimeout(() => createFloatingEmoji('💋'), i*18);
+    }
+    if (k === 's') seduceBtn.click();
+    if (k === 'p') { // Force Pikachu move
+        movePika();
+        type("You summoned Pikachu teleport 😏");
+    }
+    if (k === 'c' && canCatch) pika.click();
+    if (k === 'l') { // Love level cheat
+        loveLevel++;
+        levelEl.innerText = `Level ${loveLevel} Flirt 🔥`;
+        type("Secret level cheat accepted 💕");
+    }
+});
+
+// 6. Right click anywhere on card
+mainCard.addEventListener('contextmenu', (e) => {
+    if (Math.random() < 0.6) {
+        e.preventDefault();
+        type("Right-clicking the card? You’re too curious… I love it 😌");
+        createFloatingEmoji('⚡');
+    }
+});
+
+// 7. Hover too long on Pikachu
+let hoverTime = 0;
+pika.addEventListener('mouseenter', () => {
+    hoverTime = setTimeout(() => {
+        type("You’ve been staring at me for too long… I’m shy now 😭");
+    }, 2800);
+});
+pika.addEventListener('mouseleave', () => clearTimeout(hoverTime));
+
+// ====================== CHOICE ======================
+function choice(option) {
+    const res = document.getElementById('result');
+    res.classList.remove('hidden');
+    
+    if (option === 1) {
+        res.innerHTML = `<h3 style="color:#ff2e63;">I knew it 😏</h3><p>don’t worry… I like you way more than “a little” 💕</p>`;
+    } else {
+        res.innerHTML = `<h3 style="color:#ff7e5f;">Annoying but still my favorite human 😌</h3>`;
+    }
+    
+    document.getElementById('secretLine').classList.remove('hidden');
+    launchConfettiBurst(90);
+
+    // Activate endless mode officially
+    setTimeout(() => {
+        endlessMode = true;
+        type("Endless Flirt Mode ACTIVATED 🔥 Click Next forever… I’m not stopping");
+    }, 1800);
+}
+
+// ====================== CONFETTI ======================
+function launchConfettiBurst(count) {
+    for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - 100,
+            size: Math.random() * 9 + 6,
+            speed: Math.random() * 4 + 3,
+            angle: Math.random() * 360,
+            color: ['#ff7e5f','#ff2e63','#ffd700','#9b59b6'][Math.floor(Math.random()*4)]
+        });
+    }
+}
+
+function animateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confettiParticles = confettiParticles.filter(p => p.y < canvas.height + 50);
+    
+    for (let p of confettiParticles) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle * Math.PI / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size * 0.6);
+        ctx.restore();
+        
+        p.y += p.speed;
+        p.angle += 8;
+        p.x += Math.sin(p.y / 30) * 1.5;
+    }
+    requestAnimationFrame(animateConfetti);
+}
+animateConfetti();
+
+window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+
+// ====================== FINAL INIT ======================
+next(); // start
+</script>
+</body>
+</html>
